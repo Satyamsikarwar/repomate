@@ -1,0 +1,70 @@
+2026-07-12 16:08:41 | INFO     | main | RepoMate started up. DB initialized.
+2026-07-12 16:09:45 | INFO     | main | Ingest requested: repo_name=LMS-college-project source_url=https://github.com/Satyamsikarwar/LMS-college-project.git
+2026-07-12 16:09:45 | INFO     | ingestion.pipeline | Re-ingesting existing repo: LMS-college-project (dropping old chunks)
+2026-07-12 16:09:45 | INFO     | ingestion.pipeline | Deleted 0 old chunks for LMS-college-project
+2026-07-12 16:09:45 | INFO     | ingestion.pipeline | Cloning https://github.com/Satyamsikarwar/LMS-college-project.git -> ./data/repos\LMS-college-project
+2026-07-12 16:09:46 | ERROR    | ingestion.pipeline | Ingestion failed for repo_name=LMS-college-project
+Traceback (most recent call last):
+  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\ingestion\pipeline.py", line 96, in ingest_repo
+    local_path = _clone_repo(source_url, repo_name, branch_name)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\ingestion\pipeline.py", line 51, in _clone_repo
+    git.Repo.clone_from(
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\git\repo\base.py", line 1525, in clone_from
+    return cls._clone(
+           ^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\git\repo\base.py", line 1396, in _clone
+    finalize_process(proc, stderr=stderr)
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\git\util.py", line 504, in finalize_process
+    proc.wait(**kwargs)
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\git\cmd.py", line 834, in wait
+    raise GitCommandError(remove_password_if_present(self.args), status, errstr)
+git.exc.GitCommandError: Cmd('git') failed due to: exit code(128)
+  cmdline: git clone -v --branch=main --depth=1 -- https://github.com/Satyamsikarwar/LMS-college-project.git ./data/repos\LMS-college-project
+  stderr: 'Cloning into './data/repos\LMS-college-project'...
+fatal: unable to access 'https://github.com/Satyamsikarwar/LMS-college-project.git/': Could not resolve host: github.com
+'
+2026-07-12 16:09:46 | ERROR    | main | Ingest failed for repo_name=LMS-college-project
+Traceback (most recent call last):
+  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\main.py", line 38, in ingest
+    result = ingest_repo(req.source_url, req.repo_name, req.branch_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\ingestion\pipeline.py", line 177, in ingest_repo
+    raise e
+  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\ingestion\pipeline.py", line 96, in ingest_repo
+    local_path = _clone_repo(source_url, repo_name, branch_name)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\ingestion\pipeline.py", line 51, in _clone_repo
+    git.Repo.clone_from(
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\git\repo\base.py", line 1525, in clone_from
+    return cls._clone(
+           ^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\git\repo\base.py", line 1396, in _clone
+    finalize_process(proc, stderr=stderr)
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\git\util.py", line 504, in finalize_process
+    proc.wait(**kwargs)
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\git\cmd.py", line 834, in wait
+    raise GitCommandError(remove_password_if_present(self.args), status, errstr)
+git.exc.GitCommandError: Cmd('git') failed due to: exit code(128)
+  cmdline: git clone -v --branch=main --depth=1 -- https://github.com/Satyamsikarwar/LMS-college-project.git ./data/repos\LMS-college-project
+  stderr: 'Cloning into './data/repos\LMS-college-project'...
+fatal: unable to access 'https://github.com/Satyamsikarwar/LMS-college-project.git/': Could not resolve host: github.com
+'
+2026-07-12 16:22:48 | INFO     | main | Ingest requested: repo_name=LMS-college-project source_url=https://github.com/Satyamsikarwar/LMS-college-project.git
+2026-07-12 16:22:48 | INFO     | ingestion.pipeline | Re-ingesting existing repo: LMS-college-project (dropping old chunks)
+2026-07-12 16:22:48 | INFO     | ingestion.pipeline | Deleted 0 old chunks for LMS-college-project
+2026-07-12 16:22:48 | INFO     | ingestion.pipeline | Cloning https://github.com/Satyamsikarwar/LMS-college-project.git -> ./data/repos\LMS-college-project
+2026-07-12 16:22:49 | INFO     | ingestion.pipeline | Clone complete: ./data/repos\LMS-college-project
+2026-07-12 16:23:01 | INFO     | ingestion.pipeline | Flushed batch #1: 32 chunks (running total: 32)
+2026-07-12 16:23:09 | INFO     | ingestion.pipeline | Flushed batch #2: 32 chunks (running total: 64)
+2026-07-12 16:23:18 | INFO     | ingestion.pipeline | Flushed batch #3: 32 chunks (running total: 96)
+2026-07-12 16:23:22 | INFO     | ingestion.pipeline | Flushed batch #4: 32 chunks (running total: 128)
+2026-07-12 16:23:26 | INFO     | ingestion.pipeline | Flushed batch #5: 32 chunks (running total: 160)
+2026-07-12 16:23:26 | INFO     | ingestion.pipeline | File walk complete: 22 supported source files found under ./data/repos\LMS-college-project
+2026-07-12 16:23:29 | INFO     | ingestion.pipeline | Flushed batch #6: 19 chunks (running total: 179)
+2026-07-12 16:23:29 | INFO     | ingestion.pipeline | Ingestion summary for LMS-college-project: 22 files processed, 0 skipped, 179 total chunks
+2026-07-12 16:23:29 | INFO     | main | Ingest finished: {'repo_name': 'LMS-college-project', 'status': 'ready', 'total_chunks': 179}
+2026-07-12 16:23:49 | INFO     | main | RepoMate started up. DB initialized.
+2026-07-12 16:29:26 | INFO     | main | Search requested: repo_name=LMS-college-project query='authentication' top_k=5
+2026-07-12 16:31:58 | INFO     | main | Search requested: repo_name=LMS-college-project query='resume scorer' top_k=5
+2026-07-13 11:44:25 | INFO     | main | RepoMate started up. DB initialized.
