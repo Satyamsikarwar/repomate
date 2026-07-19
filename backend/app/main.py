@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="RepoMate", version="0.1.0")
 
-
+print("Hello world")
 @app.on_event("startup")
 def on_startup():
     init_db()

@@ -48,12 +48,7 @@ def _clone_repo(source_url: str, repo_name: str, branch_name: str) -> str:
         )
 
     logger.info(f"Cloning {source_url} -> {local_path}")
-    git.Repo.clone_from(
-    url=clone_url,
-    to_path=local_path,
-    branch=branch_name,
-    depth=1
-)
+    git.Repo.clone_from(url=clone_url, to_path=local_path, branch=branch_name, depth=1)
     logger.info(f"Clone complete: {local_path}")
     return local_path
 
@@ -70,7 +65,7 @@ def _iter_source_files(root: str):
     logger.info(f"File walk complete: {found} supported source files found under {root}")
 
 
-def ingest_repo(source_url: str, repo_name: str, branch_name: str) -> dict:
+def ingest_repo(source_url: str, repo_name: str,branch_name:str) -> dict:
     """
     Clone the repo, chunk every supported source file at function/class
     granularity, embed each chunk, and store it. Returns a small summary dict.
@@ -148,6 +143,7 @@ def ingest_repo(source_url: str, repo_name: str, branch_name: str) -> dict:
                         start_line=chunk.start_line,
                         end_line=chunk.end_line,
                         content=chunk.content,
+                        called_names=chunk.called_names,
                         embedding=[],  # filled in during flush()
                     )
                 )

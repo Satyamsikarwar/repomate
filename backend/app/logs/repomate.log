@@ -1,70 +1,870 @@
-2026-07-12 16:08:41 | INFO     | main | RepoMate started up. DB initialized.
-2026-07-12 16:09:45 | INFO     | main | Ingest requested: repo_name=LMS-college-project source_url=https://github.com/Satyamsikarwar/LMS-college-project.git
-2026-07-12 16:09:45 | INFO     | ingestion.pipeline | Re-ingesting existing repo: LMS-college-project (dropping old chunks)
-2026-07-12 16:09:45 | INFO     | ingestion.pipeline | Deleted 0 old chunks for LMS-college-project
-2026-07-12 16:09:45 | INFO     | ingestion.pipeline | Cloning https://github.com/Satyamsikarwar/LMS-college-project.git -> ./data/repos\LMS-college-project
-2026-07-12 16:09:46 | ERROR    | ingestion.pipeline | Ingestion failed for repo_name=LMS-college-project
+2026-07-16 17:51:27 | INFO     | main | Ask requested: repo_name=LMS-college-project question='How is user resume score calculated in the code?'
+2026-07-16 17:51:27 | INFO     | agent.graph | [retrieve] attempt=1 query='How is user resume score calculated in the code?'
+2026-07-16 17:51:27 | INFO     | retrieval | [call-graph expansion] depth=1 added 2 chunk(s)
+2026-07-16 17:51:27 | INFO     | retrieval | [call-graph expansion] depth=2 added 0 chunk(s)
+2026-07-16 17:51:29 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-16 17:51:29 | INFO     | agent.graph | [grade] sufficient=True reasoning='The retrieved code snippets provide a clear understanding of how the user resume score is calculated, detailing the functions involved and their logic.'
+2026-07-16 17:51:32 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-16 17:51:32 | INFO     | agent.graph | [answer] generated final answer
+2026-07-16 17:51:32 | INFO     | main | Ask finished: attempts=1 sources=7
+2026-07-16 17:51:37 | INFO     | main | RepoMate started up. DB initialized.
+2026-07-19 02:03:44 | INFO     | main | RepoMate started up. DB initialized.
+2026-07-19 02:04:09 | INFO     | main | RepoMate started up. DB initialized.
+2026-07-19 02:06:30 | INFO     | main | Ask requested: repo_name=LMS-college-project question='How is authentication implemented in the current project?'
+2026-07-19 02:06:30 | INFO     | agent.graph | [retrieve] attempt=1 query='How is authentication implemented in the current project?'
+2026-07-19 02:06:34 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : routers\auth.py
+                    Symbol      : create_token
+                    Type        : function
+                    Lines       : 105-113
+                    Calls       : ['copy', 'now', 'timedelta', 'update', 'encode']
+
+                    Content:
+                    def create_token(data: dict, expires_delta: timedelta | None = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 02:06:34 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 2
+                    Reason      : 2-hop callee
+                    File        : routers\auth.py
+                    Symbol      : create_token
+                    Type        : function
+                    Lines       : 105-113
+                    Calls       : ['copy', 'now', 'timedelta', 'update', 'encode']
+
+                    Content:
+                    def create_token(data: dict, expires_delta: timedelta | None = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 02:06:39 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 02:06:39 | INFO     | agent.graph | [grade] sufficient=True reasoning='The retrieved code snippets provide a comprehensive overview of the authentication implementation, including user authentication, password verification, token creation, and user retrieval based on tokens.'
+2026-07-19 02:06:50 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 02:06:50 | INFO     | agent.graph | [answer] generated final answer
+2026-07-19 02:06:50 | INFO     | main | Ask finished: attempts=1 sources=6
+2026-07-19 02:10:20 | INFO     | main | Ask requested: repo_name=LMS-college-project question='How is authentication implemented in the current project?'
+2026-07-19 02:10:20 | INFO     | agent.graph | [retrieve] attempt=1 query='How is authentication implemented in the current project?'
+2026-07-19 02:10:21 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : routers\auth.py
+                    Symbol      : create_token
+                    Type        : function
+                    Lines       : 105-113
+                    Calls       : ['copy', 'now', 'timedelta', 'update', 'encode']
+
+                    Content:
+                    def create_token(data: dict, expires_delta: timedelta | None = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 02:10:21 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 2
+                    Reason      : 2-hop callee
+                    File        : routers\auth.py
+                    Symbol      : create_token
+                    Type        : function
+                    Lines       : 105-113
+                    Calls       : ['copy', 'now', 'timedelta', 'update', 'encode']
+
+                    Content:
+                    def create_token(data: dict, expires_delta: timedelta | None = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 02:10:22 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 02:10:22 | INFO     | agent.graph | [grade] sufficient=True reasoning='The retrieved code snippets provide a comprehensive overview of the authentication implementation, including user authentication, password verification, token creation, and user retrieval based on tokens.'
+2026-07-19 02:10:35 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 02:10:35 | INFO     | agent.graph | [answer] generated final answer
+2026-07-19 02:10:35 | INFO     | main | Ask finished: attempts=1 sources=6
+2026-07-19 02:10:54 | INFO     | main | RepoMate started up. DB initialized.
+2026-07-19 02:11:01 | INFO     | main | Ask requested: repo_name=LMS-college-project question='How is authentication implemented in the current project?'
+2026-07-19 02:11:01 | INFO     | agent.graph | [retrieve] attempt=1 query='How is authentication implemented in the current project?'
+2026-07-19 02:11:04 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : routers\auth.py
+                    Symbol      : create_token
+                    Type        : function
+                    Lines       : 105-113
+                    Calls       : ['copy', 'now', 'timedelta', 'update', 'encode']
+
+                    Content:
+                    def create_token(data: dict, expires_delta: timedelta | None = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 02:11:04 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 2
+                    Reason      : 2-hop callee
+                    File        : routers\auth.py
+                    Symbol      : create_token
+                    Type        : function
+                    Lines       : 105-113
+                    Calls       : ['copy', 'now', 'timedelta', 'update', 'encode']
+
+                    Content:
+                    def create_token(data: dict, expires_delta: timedelta | None = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 02:11:07 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 02:11:07 | INFO     | agent.graph | [grade] sufficient=True reasoning='The retrieved code snippets provide a comprehensive overview of the authentication implementation, including user authentication, password verification, token creation, and user retrieval based on tokens.'
+2026-07-19 02:11:18 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 02:11:18 | INFO     | agent.graph | [answer] generated final answer
+2026-07-19 02:11:18 | INFO     | main | Ask finished: attempts=1 sources=6
+2026-07-19 10:34:23 | INFO     | main | RepoMate started up. DB initialized.
+2026-07-19 10:35:24 | INFO     | main | Ask requested: repo_name=LMS-college-project question='How is authentication implemented?'
+2026-07-19 10:35:24 | INFO     | agent.graph | [retrieve] attempt=1 query='How is authentication implemented?'
+2026-07-19 10:35:30 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : routers\auth.py
+                    Symbol      : get_password_hash
+                    Type        : function
+                    Lines       : 89-90
+                    Calls       : ['hash']
+
+                    Content:
+                    def get_password_hash(password):
+    return pwd_context.hash(password)
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 10:35:37 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 10:35:37 | INFO     | agent.graph | [grade] sufficient=True reasoning='The retrieved code snippets provide a clear overview of the authentication implementation, including user verification, password hashing, and token validation.'
+2026-07-19 10:35:41 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 10:35:41 | INFO     | agent.graph | [answer] generated final answer
+2026-07-19 10:35:41 | INFO     | main | Ask finished: attempts=1 sources=5
+2026-07-19 10:38:46 | INFO     | main | Ask requested: repo_name=LMS-college-project question='How is resume score calculated?'
+2026-07-19 10:38:46 | INFO     | agent.graph | [retrieve] attempt=1 query='How is resume score calculated?'
+2026-07-19 10:38:46 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : cv_jd_compare.py
+                    Symbol      : get_score
+                    Type        : function
+                    Lines       : 76-81
+                    Calls       : ['split_to_lines', 'similarity_score', 'keyword_score', 'round']
+
+                    Content:
+                    def get_score(resume_text,jd_text):
+    resume_lines = split_to_lines(resume_text)
+    jd_lines = split_to_lines(jd_text)
+    sim_score = similarity_score(resume_lines, jd_lines)
+    key_score = keyword_score(resume_text,jd_text)
+    return round((sim_score + key_score)/2,2)
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 10:38:46 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 2
+                    Reason      : 2-hop callee
+                    File        : cv_jd_compare.py
+                    Symbol      : split_to_lines
+                    Type        : function
+                    Lines       : 28-32
+                    Calls       : ['sent_tokenize', 'append']
+
+                    Content:
+                    def split_to_lines(in_text):
+    in_text_tokens = []
+    for line in sent_tokenize(in_text):
+        in_text_tokens.append(line)
+    return in_text_tokens
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 10:38:47 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 10:38:47 | INFO     | agent.graph | [grade] sufficient=True reasoning='The retrieved code snippets provide a clear explanation of how the resume score is calculated, detailing the functions involved and the methods used to compute similarity and keyword scores.'
+2026-07-19 10:38:49 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 10:38:49 | INFO     | agent.graph | [answer] generated final answer
+2026-07-19 10:38:49 | INFO     | main | Ask finished: attempts=1 sources=7
+2026-07-19 11:05:56 | INFO     | main | RepoMate started up. DB initialized.
+2026-07-19 11:05:56 | INFO     | main | Ask requested: repo_name=LMS-college-project question='How is resume score calculated?'
+2026-07-19 11:05:57 | INFO     | agent.graph | [retrieve] attempt=1 query='How is resume score calculated?'
+2026-07-19 11:06:01 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : cv_jd_compare.py
+                    Symbol      : get_score
+                    Type        : function
+                    Lines       : 76-81
+                    Calls       : ['split_to_lines', 'similarity_score', 'keyword_score', 'round']
+
+                    Content:
+                    def get_score(resume_text,jd_text):
+    resume_lines = split_to_lines(resume_text)
+    jd_lines = split_to_lines(jd_text)
+    sim_score = similarity_score(resume_lines, jd_lines)
+    key_score = keyword_score(resume_text,jd_text)
+    return round((sim_score + key_score)/2,2)
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 11:06:01 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 2
+                    Reason      : 2-hop callee
+                    File        : cv_jd_compare.py
+                    Symbol      : split_to_lines
+                    Type        : function
+                    Lines       : 28-32
+                    Calls       : ['sent_tokenize', 'append']
+
+                    Content:
+                    def split_to_lines(in_text):
+    in_text_tokens = []
+    for line in sent_tokenize(in_text):
+        in_text_tokens.append(line)
+    return in_text_tokens
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 11:06:05 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-07-19 11:06:06 | ERROR    | main | Ask failed for repo_name=LMS-college-project
 Traceback (most recent call last):
-  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\ingestion\pipeline.py", line 96, in ingest_repo
-    local_path = _clone_repo(source_url, repo_name, branch_name)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\ingestion\pipeline.py", line 51, in _clone_repo
-    git.Repo.clone_from(
-  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\git\repo\base.py", line 1525, in clone_from
-    return cls._clone(
+  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\main.py", line 92, in ask
+    result = agent_ask(req.repo_name, req.question)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\agent\graph.py", line 194, in ask
+    final_state = graph.invoke(initial_state)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1560, in invoke
+    for chunk in self.stream(
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1298, in stream
+    for _ in runner.tick(
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langgraph\pregel\runner.py", line 56, in tick
+    run_with_retry(t, retry_policy)
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langgraph\pregel\retry.py", line 29, in run_with_retry
+    task.proc.invoke(task.input, config)
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langgraph\utils\runnable.py", line 409, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langgraph\utils\runnable.py", line 183, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\agent\graph.py", line 109, in grade_node
+    result: GradeResult = grader.invoke(
+                          ^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langchain_core\runnables\base.py", line 3045, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langchain_core\runnables\base.py", line 5430, in invoke
+    return self.bound.invoke(
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 372, in invoke
+    self.generate_prompt(
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 957, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 776, in generate
+    self._generate_with_cache(
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1022, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 973, in _generate
+    _handle_openai_bad_request(e)
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 971, in _generate
+    response = self.root_client.beta.chat.completions.parse(**payload)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 183, in parse
+    return self._post(
            ^^^^^^^^^^^
-  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\git\repo\base.py", line 1396, in _clone
-    finalize_process(proc, stderr=stderr)
-  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\git\util.py", line 504, in finalize_process
-    proc.wait(**kwargs)
-  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\git\cmd.py", line 834, in wait
-    raise GitCommandError(remove_password_if_present(self.args), status, errstr)
-git.exc.GitCommandError: Cmd('git') failed due to: exit code(128)
-  cmdline: git clone -v --branch=main --depth=1 -- https://github.com/Satyamsikarwar/LMS-college-project.git ./data/repos\LMS-college-project
-  stderr: 'Cloning into './data/repos\LMS-college-project'...
-fatal: unable to access 'https://github.com/Satyamsikarwar/LMS-college-project.git/': Could not resolve host: github.com
-'
-2026-07-12 16:09:46 | ERROR    | main | Ingest failed for repo_name=LMS-college-project
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.0 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}}
+2026-07-19 11:07:18 | INFO     | main | Ask requested: repo_name=LMS-college-project question='How is resume score calculated?'
+2026-07-19 11:07:18 | INFO     | agent.graph | [retrieve] attempt=1 query='How is resume score calculated?'
+2026-07-19 11:07:18 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : cv_jd_compare.py
+                    Symbol      : get_score
+                    Type        : function
+                    Lines       : 76-81
+                    Calls       : ['split_to_lines', 'similarity_score', 'keyword_score', 'round']
+
+                    Content:
+                    def get_score(resume_text,jd_text):
+    resume_lines = split_to_lines(resume_text)
+    jd_lines = split_to_lines(jd_text)
+    sim_score = similarity_score(resume_lines, jd_lines)
+    key_score = keyword_score(resume_text,jd_text)
+    return round((sim_score + key_score)/2,2)
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 11:07:18 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 2
+                    Reason      : 2-hop callee
+                    File        : cv_jd_compare.py
+                    Symbol      : split_to_lines
+                    Type        : function
+                    Lines       : 28-32
+                    Calls       : ['sent_tokenize', 'append']
+
+                    Content:
+                    def split_to_lines(in_text):
+    in_text_tokens = []
+    for line in sent_tokenize(in_text):
+        in_text_tokens.append(line)
+    return in_text_tokens
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 11:07:19 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-07-19 11:07:19 | ERROR    | main | Ask failed for repo_name=LMS-college-project
 Traceback (most recent call last):
-  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\main.py", line 38, in ingest
-    result = ingest_repo(req.source_url, req.repo_name, req.branch_name)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\ingestion\pipeline.py", line 177, in ingest_repo
-    raise e
-  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\ingestion\pipeline.py", line 96, in ingest_repo
-    local_path = _clone_repo(source_url, repo_name, branch_name)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\ingestion\pipeline.py", line 51, in _clone_repo
-    git.Repo.clone_from(
-  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\git\repo\base.py", line 1525, in clone_from
-    return cls._clone(
+  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\main.py", line 92, in ask
+    result = agent_ask(req.repo_name, req.question)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\agent\graph.py", line 194, in ask
+    final_state = graph.invoke(initial_state)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1560, in invoke
+    for chunk in self.stream(
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1298, in stream
+    for _ in runner.tick(
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langgraph\pregel\runner.py", line 56, in tick
+    run_with_retry(t, retry_policy)
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langgraph\pregel\retry.py", line 29, in run_with_retry
+    task.proc.invoke(task.input, config)
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langgraph\utils\runnable.py", line 409, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langgraph\utils\runnable.py", line 183, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\backend\app\agent\graph.py", line 109, in grade_node
+    result: GradeResult = grader.invoke(
+                          ^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langchain_core\runnables\base.py", line 3045, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langchain_core\runnables\base.py", line 5430, in invoke
+    return self.bound.invoke(
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 372, in invoke
+    self.generate_prompt(
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 957, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 776, in generate
+    self._generate_with_cache(
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1022, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 973, in _generate
+    _handle_openai_bad_request(e)
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 971, in _generate
+    response = self.root_client.beta.chat.completions.parse(**payload)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 183, in parse
+    return self._post(
            ^^^^^^^^^^^
-  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\git\repo\base.py", line 1396, in _clone
-    finalize_process(proc, stderr=stderr)
-  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\git\util.py", line 504, in finalize_process
-    proc.wait(**kwargs)
-  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\git\cmd.py", line 834, in wait
-    raise GitCommandError(remove_password_if_present(self.args), status, errstr)
-git.exc.GitCommandError: Cmd('git') failed due to: exit code(128)
-  cmdline: git clone -v --branch=main --depth=1 -- https://github.com/Satyamsikarwar/LMS-college-project.git ./data/repos\LMS-college-project
-  stderr: 'Cloning into './data/repos\LMS-college-project'...
-fatal: unable to access 'https://github.com/Satyamsikarwar/LMS-college-project.git/': Could not resolve host: github.com
-'
-2026-07-12 16:22:48 | INFO     | main | Ingest requested: repo_name=LMS-college-project source_url=https://github.com/Satyamsikarwar/LMS-college-project.git
-2026-07-12 16:22:48 | INFO     | ingestion.pipeline | Re-ingesting existing repo: LMS-college-project (dropping old chunks)
-2026-07-12 16:22:48 | INFO     | ingestion.pipeline | Deleted 0 old chunks for LMS-college-project
-2026-07-12 16:22:48 | INFO     | ingestion.pipeline | Cloning https://github.com/Satyamsikarwar/LMS-college-project.git -> ./data/repos\LMS-college-project
-2026-07-12 16:22:49 | INFO     | ingestion.pipeline | Clone complete: ./data/repos\LMS-college-project
-2026-07-12 16:23:01 | INFO     | ingestion.pipeline | Flushed batch #1: 32 chunks (running total: 32)
-2026-07-12 16:23:09 | INFO     | ingestion.pipeline | Flushed batch #2: 32 chunks (running total: 64)
-2026-07-12 16:23:18 | INFO     | ingestion.pipeline | Flushed batch #3: 32 chunks (running total: 96)
-2026-07-12 16:23:22 | INFO     | ingestion.pipeline | Flushed batch #4: 32 chunks (running total: 128)
-2026-07-12 16:23:26 | INFO     | ingestion.pipeline | Flushed batch #5: 32 chunks (running total: 160)
-2026-07-12 16:23:26 | INFO     | ingestion.pipeline | File walk complete: 22 supported source files found under ./data/repos\LMS-college-project
-2026-07-12 16:23:29 | INFO     | ingestion.pipeline | Flushed batch #6: 19 chunks (running total: 179)
-2026-07-12 16:23:29 | INFO     | ingestion.pipeline | Ingestion summary for LMS-college-project: 22 files processed, 0 skipped, 179 total chunks
-2026-07-12 16:23:29 | INFO     | main | Ingest finished: {'repo_name': 'LMS-college-project', 'status': 'ready', 'total_chunks': 179}
-2026-07-12 16:23:49 | INFO     | main | RepoMate started up. DB initialized.
-2026-07-12 16:29:26 | INFO     | main | Search requested: repo_name=LMS-college-project query='authentication' top_k=5
-2026-07-12 16:31:58 | INFO     | main | Search requested: repo_name=LMS-college-project query='resume scorer' top_k=5
-2026-07-13 11:44:25 | INFO     | main | RepoMate started up. DB initialized.
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\satya\Downloads\Programs\repomate\venv\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0.0 with this model. Only the default (1) value is supported.", 'type': 'invalid_request_error', 'param': 'temperature', 'code': 'unsupported_value'}}
+2026-07-19 11:07:41 | INFO     | main | RepoMate started up. DB initialized.
+2026-07-19 11:08:19 | INFO     | main | Ask requested: repo_name=LMS-college-project question='How is resume score calculated?'
+2026-07-19 11:08:19 | INFO     | agent.graph | [retrieve] attempt=1 query='How is resume score calculated?'
+2026-07-19 11:08:23 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : cv_jd_compare.py
+                    Symbol      : get_score
+                    Type        : function
+                    Lines       : 76-81
+                    Calls       : ['split_to_lines', 'similarity_score', 'keyword_score', 'round']
+
+                    Content:
+                    def get_score(resume_text,jd_text):
+    resume_lines = split_to_lines(resume_text)
+    jd_lines = split_to_lines(jd_text)
+    sim_score = similarity_score(resume_lines, jd_lines)
+    key_score = keyword_score(resume_text,jd_text)
+    return round((sim_score + key_score)/2,2)
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 11:08:23 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 2
+                    Reason      : 2-hop callee
+                    File        : cv_jd_compare.py
+                    Symbol      : split_to_lines
+                    Type        : function
+                    Lines       : 28-32
+                    Calls       : ['sent_tokenize', 'append']
+
+                    Content:
+                    def split_to_lines(in_text):
+    in_text_tokens = []
+    for line in sent_tokenize(in_text):
+        in_text_tokens.append(line)
+    return in_text_tokens
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 11:08:26 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 11:08:26 | INFO     | agent.graph | [grade] sufficient=True reasoning='The retrieved snippets provide a clear explanation of how the resume score is calculated, detailing the use of similarity and keyword scores.'
+2026-07-19 11:08:28 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 11:08:28 | INFO     | agent.graph | [answer] generated final answer
+2026-07-19 11:08:28 | INFO     | main | Ask finished: attempts=1 sources=7
+2026-07-19 11:08:40 | INFO     | main | Ask requested: repo_name=LMS-college-project question='How is resume score calculated?'
+2026-07-19 11:08:40 | INFO     | agent.graph | [retrieve] attempt=1 query='How is resume score calculated?'
+2026-07-19 11:08:40 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : cv_jd_compare.py
+                    Symbol      : get_score
+                    Type        : function
+                    Lines       : 76-81
+                    Calls       : ['split_to_lines', 'similarity_score', 'keyword_score', 'round']
+
+                    Content:
+                    def get_score(resume_text,jd_text):
+    resume_lines = split_to_lines(resume_text)
+    jd_lines = split_to_lines(jd_text)
+    sim_score = similarity_score(resume_lines, jd_lines)
+    key_score = keyword_score(resume_text,jd_text)
+    return round((sim_score + key_score)/2,2)
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 11:08:40 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 2
+                    Reason      : 2-hop callee
+                    File        : cv_jd_compare.py
+                    Symbol      : split_to_lines
+                    Type        : function
+                    Lines       : 28-32
+                    Calls       : ['sent_tokenize', 'append']
+
+                    Content:
+                    def split_to_lines(in_text):
+    in_text_tokens = []
+    for line in sent_tokenize(in_text):
+        in_text_tokens.append(line)
+    return in_text_tokens
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 11:08:41 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 11:08:41 | INFO     | agent.graph | [grade] sufficient=True reasoning='The retrieved snippets provide a clear explanation of how the resume score is calculated by combining similarity and keyword scores.'
+2026-07-19 11:08:43 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 11:08:43 | INFO     | agent.graph | [answer] generated final answer
+2026-07-19 11:08:43 | INFO     | main | Ask finished: attempts=1 sources=7
+2026-07-19 11:12:42 | INFO     | main | RepoMate started up. DB initialized.
+2026-07-19 11:47:40 | INFO     | main | RepoMate started up. DB initialized.
+2026-07-19 11:51:00 | INFO     | main | Ask requested: repo_name=LMS-college-project question='How is resume score calculated?'
+2026-07-19 11:51:01 | INFO     | agent.graph | [retrieve] attempt=1 query='How is resume score calculated?'
+2026-07-19 11:51:06 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : cv_jd_compare.py
+                    Symbol      : get_score
+                    Type        : function
+                    Lines       : 76-81
+                    Calls       : ['split_to_lines', 'similarity_score', 'keyword_score', 'round']
+
+                    Content:
+                    def get_score(resume_text,jd_text):
+    resume_lines = split_to_lines(resume_text)
+    jd_lines = split_to_lines(jd_text)
+    sim_score = similarity_score(resume_lines, jd_lines)
+    key_score = keyword_score(resume_text,jd_text)
+    return round((sim_score + key_score)/2,2)
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 11:51:06 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 2
+                    Reason      : 2-hop callee
+                    File        : cv_jd_compare.py
+                    Symbol      : split_to_lines
+                    Type        : function
+                    Lines       : 28-32
+                    Calls       : ['sent_tokenize', 'append']
+
+                    Content:
+                    def split_to_lines(in_text):
+    in_text_tokens = []
+    for line in sent_tokenize(in_text):
+        in_text_tokens.append(line)
+    return in_text_tokens
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 11:51:11 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 11:51:11 | INFO     | agent.graph | [grade] sufficient=True reasoning='The retrieved code snippets provide a clear explanation of how the resume score is calculated, detailing the functions involved and their contributions to the final score.'
+2026-07-19 11:51:14 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 11:51:14 | INFO     | agent.graph | [answer] generated final answer
+2026-07-19 11:51:14 | INFO     | main | Ask finished: attempts=1 sources=7
+2026-07-19 11:51:23 | INFO     | main | Ask requested: repo_name=LMS-college-project question='How is resume score calculated?'
+2026-07-19 11:51:23 | INFO     | agent.graph | [retrieve] attempt=1 query='How is resume score calculated?'
+2026-07-19 11:51:23 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : cv_jd_compare.py
+                    Symbol      : get_score
+                    Type        : function
+                    Lines       : 76-81
+                    Calls       : ['split_to_lines', 'similarity_score', 'keyword_score', 'round']
+
+                    Content:
+                    def get_score(resume_text,jd_text):
+    resume_lines = split_to_lines(resume_text)
+    jd_lines = split_to_lines(jd_text)
+    sim_score = similarity_score(resume_lines, jd_lines)
+    key_score = keyword_score(resume_text,jd_text)
+    return round((sim_score + key_score)/2,2)
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 11:51:23 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 2
+                    Reason      : 2-hop callee
+                    File        : cv_jd_compare.py
+                    Symbol      : split_to_lines
+                    Type        : function
+                    Lines       : 28-32
+                    Calls       : ['sent_tokenize', 'append']
+
+                    Content:
+                    def split_to_lines(in_text):
+    in_text_tokens = []
+    for line in sent_tokenize(in_text):
+        in_text_tokens.append(line)
+    return in_text_tokens
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 11:51:24 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 11:51:24 | INFO     | agent.graph | [grade] sufficient=True reasoning='The retrieved code snippets provide a clear explanation of how the resume score is calculated, detailing the functions involved and the methods used to compute similarity and keyword scores.'
+2026-07-19 11:51:28 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 11:51:28 | INFO     | agent.graph | [answer] generated final answer
+2026-07-19 11:51:28 | INFO     | main | Ask finished: attempts=1 sources=7
+2026-07-19 11:52:27 | INFO     | main | Ask requested: repo_name=LMS-college-project question='How is authentication calculated?'
+2026-07-19 11:52:27 | INFO     | agent.graph | [retrieve] attempt=1 query='How is authentication calculated?'
+2026-07-19 11:52:27 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : routers\auth.py
+                    Symbol      : create_token
+                    Type        : function
+                    Lines       : 105-113
+                    Calls       : ['copy', 'now', 'timedelta', 'update', 'encode']
+
+                    Content:
+                    def create_token(data: dict, expires_delta: timedelta | None = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 11:52:27 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 2
+                    Reason      : 2-hop callee
+                    File        : routers\auth.py
+                    Symbol      : create_token
+                    Type        : function
+                    Lines       : 105-113
+                    Calls       : ['copy', 'now', 'timedelta', 'update', 'encode']
+
+                    Content:
+                    def create_token(data: dict, expires_delta: timedelta | None = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 11:52:28 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 11:52:28 | INFO     | agent.graph | [grade] sufficient=True reasoning='The retrieved code snippets provide a comprehensive overview of the authentication process, including user verification, password hashing, token creation, and validation.'
+2026-07-19 11:52:31 | INFO     | httpx | HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-07-19 11:52:31 | INFO     | agent.graph | [answer] generated final answer
+2026-07-19 11:52:31 | INFO     | main | Ask finished: attempts=1 sources=6
+2026-07-19 18:02:42 | INFO     | main | Search requested: repo_name=LMS-college-project query='How is authentication calculated?' top_k=5
+2026-07-19 18:02:43 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : routers\auth.py
+                    Symbol      : create_token
+                    Type        : function
+                    Lines       : 105-113
+                    Calls       : ['copy', 'now', 'timedelta', 'update', 'encode']
+
+                    Content:
+                    def create_token(data: dict, expires_delta: timedelta | None = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 18:02:43 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 2
+                    Reason      : 2-hop callee
+                    File        : routers\auth.py
+                    Symbol      : create_token
+                    Type        : function
+                    Lines       : 105-113
+                    Calls       : ['copy', 'now', 'timedelta', 'update', 'encode']
+
+                    Content:
+                    def create_token(data: dict, expires_delta: timedelta | None = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 18:09:49 | INFO     | main | RepoMate started up. DB initialized.
+2026-07-19 18:10:38 | INFO     | main | Search requested: repo_name=LMS-college-project query='How is authentication calculated?' top_k=5
+2026-07-19 18:10:39 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : routers\auth.py
+                    Symbol      : create_token
+                    Type        : function
+                    Lines       : 105-113
+                    Calls       : ['copy', 'now', 'timedelta', 'update', 'encode']
+
+                    Content:
+                    def create_token(data: dict, expires_delta: timedelta | None = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 18:10:39 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 2
+                    Reason      : 2-hop callee
+                    File        : routers\auth.py
+                    Symbol      : create_token
+                    Type        : function
+                    Lines       : 105-113
+                    Calls       : ['copy', 'now', 'timedelta', 'update', 'encode']
+
+                    Content:
+                    def create_token(data: dict, expires_delta: timedelta | None = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 18:18:11 | INFO     | main | Search requested: repo_name=LMS-college-project query='How is authentication calculated?' top_k=5
+2026-07-19 18:18:11 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : routers\auth.py
+                    Symbol      : create_token
+                    Type        : function
+                    Lines       : 105-113
+                    Calls       : ['copy', 'now', 'timedelta', 'update', 'encode']
+
+                    Content:
+                    def create_token(data: dict, expires_delta: timedelta | None = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 18:18:11 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 2
+                    Reason      : 2-hop callee
+                    File        : routers\auth.py
+                    Symbol      : create_token
+                    Type        : function
+                    Lines       : 105-113
+                    Calls       : ['copy', 'now', 'timedelta', 'update', 'encode']
+
+                    Content:
+                    def create_token(data: dict, expires_delta: timedelta | None = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 18:18:21 | INFO     | main | Search requested: repo_name=LMS-college-project query='How is authentication calculated?' top_k=5
+2026-07-19 18:18:21 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : routers\auth.py
+                    Symbol      : create_token
+                    Type        : function
+                    Lines       : 105-113
+                    Calls       : ['copy', 'now', 'timedelta', 'update', 'encode']
+
+                    Content:
+                    def create_token(data: dict, expires_delta: timedelta | None = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 18:18:21 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 2
+                    Reason      : 2-hop callee
+                    File        : routers\auth.py
+                    Symbol      : create_token
+                    Type        : function
+                    Lines       : 105-113
+                    Calls       : ['copy', 'now', 'timedelta', 'update', 'encode']
+
+                    Content:
+                    def create_token(data: dict, expires_delta: timedelta | None = None):
+    to_encode = data.copy()
+    if expires_delta:
+        expire = datetime.now(timezone.utc) + expires_delta
+    else:
+        expire = datetime.now(timezone.utc) + timedelta(minutes=15)
+    to_encode.update({"exp": expire})
+    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return encoded_jwt
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 18:18:28 | INFO     | main | RepoMate started up. DB initialized.
+2026-07-19 18:23:02 | INFO     | main | RepoMate started up. DB initialized.
+2026-07-19 18:24:06 | INFO     | main | Search requested: repo_name=LMS-college-project query='How is authentication implemented?' top_k=5
+2026-07-19 18:24:06 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : routers\auth.py
+                    Symbol      : get_password_hash
+                    Type        : function
+                    Lines       : 89-90
+                    Calls       : ['hash']
+
+                    Content:
+                    def get_password_hash(password):
+    return pwd_context.hash(password)
+                    --------------------------------------------------------------------------------
+                    
+2026-07-19 18:30:32 | INFO     | main | RepoMate started up. DB initialized.
+2026-07-19 18:30:52 | INFO     | main | Search requested: repo_name=LMS-college-project query='How is authentication implemented?' top_k=5
+2026-07-19 18:30:53 | INFO     | retrieval | 
+                    CALL GRAPH EXPANSION
+                    Depth       : 1
+                    Reason      : 1-hop callee
+                    File        : routers\auth.py
+                    Symbol      : get_password_hash
+                    Type        : function
+                    Lines       : 89-90
+                    Calls       : ['hash']
+
+                    Content:
+                    def get_password_hash(password):
+    return pwd_context.hash(password)
+                    --------------------------------------------------------------------------------
+                    

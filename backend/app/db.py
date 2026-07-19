@@ -1,4 +1,5 @@
 from sqlalchemy import create_engine, String, Text, Integer, ForeignKey
+from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, sessionmaker
 from pgvector.sqlalchemy import Vector
 
@@ -35,6 +36,7 @@ class CodeChunk(Base):
 
     content: Mapped[str] = mapped_column(Text)
     embedding: Mapped[list[float]] = mapped_column(Vector(settings.embedding_dim))
+    called_names: Mapped[list[str]] = mapped_column(ARRAY(String), default=list)
 
     repo: Mapped["Repo"] = relationship(back_populates="chunks")
 
