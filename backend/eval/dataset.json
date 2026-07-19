@@ -1,0 +1,53 @@
+[
+  {
+    "id": "auth-1",
+    "question": "How does the system verify a user's password during login?",
+    "expected_symbols": [
+      {"file_path": "routers\\auth.py", "symbol_name": "authenticate_user"},
+      {"file_path": "routers\\auth.py", "symbol_name": "verify_password"}
+    ]
+  },
+  {
+    "id": "auth-2",
+    "question": "Where is the JWT access token created and signed?",
+    "expected_symbols": [
+      {"file_path": "routers\\auth.py", "symbol_name": "create_token"}
+    ]
+  },
+  {
+    "id": "auth-3",
+    "question": "How does the API figure out who the current logged-in user is from a request?",
+    "expected_symbols": [
+      {"file_path": "routers\\auth.py", "symbol_name": "get_current_user"}
+    ]
+  },
+  {
+    "id": "auth-4",
+    "question": "What happens end to end when a user submits their login form?",
+    "expected_symbols": [
+      {"file_path": "routers\\auth.py", "symbol_name": "login_for_access_token"}
+    ]
+  },
+  {
+    "id": "auth-5",
+    "question": "How are user passwords hashed before being stored in the database?",
+    "expected_symbols": [
+      {"file_path": "routers\\auth.py", "symbol_name": "get_password_hash"}
+    ]
+  },
+  {
+    "id": "auth-6",
+    "question": "What happens if a JWT token has expired when a user makes a request?",
+    "expected_symbols": [
+      {"file_path": "routers\\auth.py", "symbol_name": "get_current_user"}
+    ]
+  },
+  {
+    "id": "auth-7",
+    "question": "How does authenticate_user's return value get used after a successful login?",
+    "expected_symbols": [
+      {"file_path": "routers\\auth.py", "symbol_name": "authenticate_user"},
+      {"file_path": "routers\\auth.py", "symbol_name": "login_for_access_token"}
+    ]
+  }
+]

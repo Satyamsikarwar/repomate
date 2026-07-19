@@ -1,0 +1,74 @@
+{
+  "summary": {
+    "n": 7,
+    "hit_rate": 1.0,
+    "mrr": 0.7619047619047619,
+    "avg_recall": 1.0,
+    "avg_latency_sec": 0.35014285714285714
+  },
+  "results": [
+    {
+      "id": "auth-1",
+      "question": "How does the system verify a user's password during login?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "recall": 1.0,
+      "num_retrieved": 5,
+      "elapsed_sec": 1.467
+    },
+    {
+      "id": "auth-2",
+      "question": "Where is the JWT access token created and signed?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "recall": 1.0,
+      "num_retrieved": 7,
+      "elapsed_sec": 0.15
+    },
+    {
+      "id": "auth-3",
+      "question": "How does the API figure out who the current logged-in user is from a request?",
+      "hit": true,
+      "reciprocal_rank": 0.5,
+      "recall": 1.0,
+      "num_retrieved": 7,
+      "elapsed_sec": 0.195
+    },
+    {
+      "id": "auth-4",
+      "question": "What happens end to end when a user submits their login form?",
+      "hit": true,
+      "reciprocal_rank": 0.3333333333333333,
+      "recall": 1.0,
+      "num_retrieved": 10,
+      "elapsed_sec": 0.214
+    },
+    {
+      "id": "auth-5",
+      "question": "How are user passwords hashed before being stored in the database?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "recall": 1.0,
+      "num_retrieved": 5,
+      "elapsed_sec": 0.122
+    },
+    {
+      "id": "auth-6",
+      "question": "What happens if a JWT token has expired when a user makes a request?",
+      "hit": true,
+      "reciprocal_rank": 0.5,
+      "recall": 1.0,
+      "num_retrieved": 7,
+      "elapsed_sec": 0.185
+    },
+    {
+      "id": "auth-7",
+      "question": "How does authenticate_user's return value get used after a successful login?",
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "recall": 1.0,
+      "num_retrieved": 6,
+      "elapsed_sec": 0.118
+    }
+  ]
+}

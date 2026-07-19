@@ -4,8 +4,8 @@ load_dotenv()
 from langsmith import traceable
 import logging
 
-from db import SessionLocal, Repo, CodeChunk
-from ingestion.embedder import embed_text
+from app.db import SessionLocal, Repo, CodeChunk
+from app.ingestion.embedder import embed_text
 
 logger = logging.getLogger(__name__)
 
